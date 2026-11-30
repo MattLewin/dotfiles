@@ -97,6 +97,12 @@ Antidote is the plugin manager (`~/.antidote/`). The plugin list is built dynami
    other Python CLIs come from `uv tool install` (untracked). Homebrew's Python stays installed
    only as a dependency of other formulas; `paths.zsh` puts `~/.local/bin`
    ahead of Homebrew so uv's `python3` wins.
+   The exception is per-project pins: projects under `~/src` (e.g.
+   `gen-yt-subtitles`, `discord-timestamp`) set `python = "3.x"` in their own
+   `.mise.toml`, and their `.venv`s link into
+   `~/.local/share/mise/installs/python/`. Never run `mise uninstall python`
+   without checking `find ~/src -maxdepth 2 -name .mise.toml` first. The
+   `python3.14` shim warning from `uv python list` is harmless noise.
 
 4. Machine-specific settings belong in `~/.config/dotfiles/local.zsh`, not in the repo
 
