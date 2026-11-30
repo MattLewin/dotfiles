@@ -8,4 +8,5 @@
 @~/.claude/memory/feedback_test_coverage.md
 @~/.claude/memory/feedback_markdown_formatting.md
 @~/.claude/memory/feedback_claude_md_ownership.md
+@~/.claude/memory/feedback_edit_not_sed.md
 @~/.claude/memory/user_machines.md

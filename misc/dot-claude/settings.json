@@ -143,7 +143,8 @@
     "claude-md-management@claude-plugins-official": false,
     "session-report@claude-plugins-official": false,
     "hookify@claude-plugins-official": true,
-    "claude-code-setup@claude-plugins-official": false
+    "claude-code-setup@claude-plugins-official": false,
+    "cowork-plugin-management@synced": false
   },
   "extraKnownMarketplaces": {
     "caveman": {
