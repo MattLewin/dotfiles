@@ -16,6 +16,8 @@ Say only what changed: no rationale, background, verification notes, or files ch
 
 Never mention documentation updates (README, CLAUDE.md, docstrings) in the message; they are assumed to accompany the change. Still stage those files.
 
+The subject names the change that matters most, even when git can't see it. If the real change was outside the tree (a symlink, a stow fold, a local setup step) and the staged docs only record it, the subject names that change, not an incidental edit staged alongside. Check that the subject matches the session's main change before suggesting it.
+
 **Why:** A commit message is a fixed record of one change. Rationale buried there is unfindable and goes stale, and length buries the change in `git log`.
 
 **How to apply:** If rationale is worth keeping, put it in the README or CLAUDE.md in the same commit and tell the user in chat.
