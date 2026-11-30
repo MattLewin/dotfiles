@@ -59,7 +59,8 @@ individually, so untracked files there — `gh/hosts.yml`, `op/config`,
 Stow folds a package directory into a single symlink when the target directory
 does not already exist. A folded directory points at the repo, so anything a
 tool writes into it lands in the working tree. `~/.zsh` is folded today, which
-is why `zsh/dot-zsh/completions/` needs a `.gitignore` entry. Every directory
+is why `zsh/dot-zsh/completions/` needs a `.gitignore` entry. `~/.claude/hooks`,
+`~/.claude/mods` and `~/.claude/memory` are folded on purpose. Every directory
 under `~/.config` is unfolded, and stays that way because each one already
 exists. To unfold a folded directory: create it, move the package's files back
 under it, and re-run `make dotfiles`.
@@ -108,7 +109,7 @@ Stowed to `~/.claude`. What is tracked and what deliberately is not:
 | `CLAUDE.md`, `keybindings.json`, `statusline.sh` | yes     |                                                                                                                                                                                                                        |
 | `hooks/block-bash.sh`                            | yes     | Global PreToolUse hook that blocks bare `pip`/`pipx`. `~/.claude/hooks` is folded into the repo                                                                                                                        |
 | `mods/<name>/`                                   | yes     | Local hook plugins, loaded by `CLAUDE_CODE_PLUGIN_DIRS` in `settings.json` `env` (one path per mod, `:`-separated). `~/.claude/mods` is folded into the repo; the engine-written `.claude-plugin/types/` is gitignored |
-| `memory/*.md`                                    | yes     | Working preferences; `CLAUDE.md` `@`-includes all but `MEMORY.md`                                                                                                                                                      |
+| `memory/*.md`                                    | yes     | Working preferences; `CLAUDE.md` `@`-includes all but `MEMORY.md`. `~/.claude/memory` is folded into the repo, so a new file written there is already tracked; add its `@`-include and `MEMORY.md` line                |
 | `settings.json`                                  | yes     | Portable settings only — permissions, plugins, status line, tui, notifications, and the `block-bash.sh` hook                                                                                                           |
 | `~/.claude/settings.local.json`                  | **no**  | Machine-local permissions and model settings                                                                                                                                                                           |
 | `plugins/installed_plugins.json`                 | **no**  | Runtime state: commit SHAs, absolute paths, timestamps                                                                                                                                                                 |
