@@ -1,0 +1,5 @@
+# Claude-facing files — never formatted.
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+misc/dot-claude/

@@ -1,14 +1,12 @@
-Apply these efficiency practices in every session.
+Every session.
 
-**Why:** The user wants usage quota spent on hard work, not overhead.
+**Why:** quota for hard work, not overhead.
 
-**How to apply:**
-
-- **Targeted reads.** Use `offset`/`limit` when only part of a file is needed; read a whole large file only when the task needs it.
-- **No redundant reads.** Don't re-read a file that is already in context and hasn't changed.
-- **Targeted search.** Prefer one tight `grep -n` or `find`, with file-type filters, over speculative reads or broad greps.
-- **Ask for paths.** If the user likely knows where something is, ask instead of hunting.
-- **Proportional effort.** A small question gets few tool calls; go straight to the likely file.
-- **No task lists for simple tasks.** Track tasks only for genuinely multi-step work.
-- **Suggest `/compact`** when a long session finishes a major task.
-- **Suggest a fresh session** when a long conversation shifts to an unrelated task.
+- Targeted reads: `offset`/`limit` when only part needed; whole large file only if task needs it.
+- Don't re-read files already in context and unchanged.
+- One tight `grep -n`/`find` with file-type filters over speculative reads or broad greps.
+- User likely knows a path → ask, don't hunt.
+- Proportional effort: small question → few tool calls, straight to likely file.
+- Task lists only for genuinely multi-step work.
+- Suggest `/compact` when long session finishes a major task.
+- Suggest fresh session when long conversation shifts to unrelated task.

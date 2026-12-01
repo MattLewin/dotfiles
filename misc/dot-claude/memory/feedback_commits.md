@@ -1,8 +1,8 @@
-Don't run git commands or suggest a commit message unless the user explicitly asks.
+No git commands or commit-message suggestions unless user explicitly asks.
 
-**Why:** The user is comfortable with git and controls when and whether to commit; unprompted commit suggestions are noise.
+**Why:** user controls when/whether to commit; unprompted suggestions = noise.
 
-**How to apply:** When asked for a commit message, give the message and the exact command to stage and commit:
+Asked for a message → give it + exact stage/commit command:
 
 > Suggested commit:
 >
@@ -12,18 +12,14 @@ Don't run git commands or suggest a commit message unless the user explicitly as
 
 ## Message content
 
-Say only what changed: no rationale, background, verification notes, or files checked and left unmodified. Follow the repo's subject-line convention. Add a body only when the subject can't carry the change, and then as a terse list, not prose.
+- Only what changed: no rationale, background, verification notes, files checked and left unmodified.
+- Follow repo's subject-line convention. Body only if subject can't carry the change; terse list, not prose.
+- Never mention doc updates (README, CLAUDE.md, docstrings); assumed. Still stage them.
+- Subject = change that matters most, even if git can't see it: real change outside tree (symlink, stow fold, local setup) with staged docs only recording it → subject names that change, not the incidental edit. Check subject matches session's main change.
+- Rationale worth keeping → README/CLAUDE.md in same commit; tell user in chat.
 
-Never mention documentation updates (README, CLAUDE.md, docstrings) in the message; they are assumed to accompany the change. Still stage those files.
-
-The subject names the change that matters most, even when git can't see it. If the real change was outside the tree (a symlink, a stow fold, a local setup step) and the staged docs only record it, the subject names that change, not an incidental edit staged alongside. Check that the subject matches the session's main change before suggesting it.
-
-**Why:** A commit message is a fixed record of one change. Rationale buried there is unfindable and goes stale, and length buries the change in `git log`.
-
-**How to apply:** If rationale is worth keeping, put it in the README or CLAUDE.md in the same commit and tell the user in chat.
+**Why:** commit message is a fixed record of one change; rationale there is unfindable, goes stale; length buries change in `git log`.
 
 ## Attribution
 
-Add the `Co-Authored-By` trailer only when the message has a body. A subject-only commit gets no trailer. When amending to remove a trailer, touch only the commit the user names.
-
-**Why:** On a one-line commit the trailer outweighs the message.
+`Co-Authored-By` trailer only with a body; subject-only → no trailer (it would outweigh the message). Amending to remove a trailer: touch only the commit user names.

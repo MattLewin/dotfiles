@@ -1,7 +1,8 @@
-Never run bare `pip`, `pip3`, `python -m pip`, or `pipx`. Use uv instead: `uv add` / `uv sync` / `uv pip` for pip, `uv tool install` / `uvx` for pipx. In uv-managed projects (with a `uv.lock`), run tools with `uv run <cmd>`. Where a project activates its own virtualenv (e.g. direnv `layout python3`), run tools as the project documents, using `uv pip` there.
+Never bare `pip`, `pip3`, `python -m pip`, `pipx`. pip → `uv add`/`uv sync`/`uv pip`; pipx → `uv tool install`/`uvx`. uv-managed project (`uv.lock`) → `uv run <cmd>`. Project activates own virtualenv (e.g. direnv `layout python3`) → run tools as project documents, `uv pip` there.
 
-**Why:** The user replaced pip and pipx with uv throughout their toolchain.
+**Why:** user replaced pip/pipx with uv throughout toolchain.
 
-**How to apply:** A global PreToolUse hook (`~/.claude/hooks/block-bash.sh`) blocks the bare commands, so a slip costs a failed call. It splits commands on `; & | ( ) { }` and newlines, so a heredoc line starting with `pip` also trips it; write such text with the Write tool.
-
-On macOS, a Python CLI that loads Homebrew dylibs through ctypes/cffi (e.g. `weasyprint`) fails under uv's Python with `cannot load library 'libgobject-2.0-0'`, because uv's Python doesn't search `/opt/homebrew/lib`. Install it on Homebrew's Python instead: `uv tool install --force --python /opt/homebrew/opt/python@3.15/bin/python3.15 <tool>`. When Homebrew drops a Python version (it removes it once no formula depends on it), tools and venvs built on it break; reinstall them against the version Homebrew still has (`ls /opt/homebrew/opt | grep python@`). Never move tools to a new Python with `uv tool upgrade --all --python X`: it also moves the Homebrew-Python tools onto uv's Python and breaks them. Name the tools to move, or reinstall the Homebrew-Python ones afterwards.
+- Global PreToolUse hook `~/.claude/hooks/block-bash.sh` blocks bare commands; slip = failed call. Splits on `; & | ( ) { }` + newlines, so a heredoc line starting with `pip` trips it; write such text with Write.
+- macOS: Python CLI loading Homebrew dylibs via ctypes/cffi (e.g. `weasyprint`) fails on uv's Python with `cannot load library 'libgobject-2.0-0'` (doesn't search `/opt/homebrew/lib`). Install on Homebrew's Python: `uv tool install --force --python /opt/homebrew/opt/python@3.15/bin/python3.15 <tool>`.
+- Homebrew removes a Python version once no formula depends on it → tools/venvs built on it break; reinstall against version Homebrew still has (`ls /opt/homebrew/opt | grep python@`).
+- Never `uv tool upgrade --all --python X`: also moves Homebrew-Python tools onto uv's Python, breaking them. Name tools to move, or reinstall Homebrew-Python ones after.
