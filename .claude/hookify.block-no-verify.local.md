@@ -8,6 +8,4 @@ action: block
 
 # Commit hook bypass blocked
 
-`githooks/pre-commit` runs the gitleaks secret scan and `make lint`. Skipping it
-can let a credential into history. Fix the failing check, or ask the user to run
-the commit themselves if the bypass is intended.
+`githooks/pre-commit` = gitleaks + `make lint`; skipping can leak a credential into history. Fix failing check, or ask user to run commit themselves if bypass intended.

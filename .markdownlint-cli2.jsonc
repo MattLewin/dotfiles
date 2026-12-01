@@ -7,7 +7,7 @@
     // Claude-facing files: written for Claude, never formatted or linted.
     "**/CLAUDE.md",
     "**/CLAUDE.local.md",
-    ".claude/**",
+    "**/.claude/**",
     "misc/dot-claude/**"
   ],
   "config": {
