@@ -152,6 +152,9 @@ commit, and `git commit --no-verify` bypasses both:
    `markdownlint-cli2` comes from mise. Non-interactive shells reach it through
    the shims dir that `zsh/dot-zshenv` puts on `PATH`; without that, the check
    skips silently instead of failing.
+   Claude-facing files are excluded via `ignores` in `.markdownlint-cli2.jsonc`.
+   markdownlint-cli2 reads config only from cwd (no parent search), so
+   `~/.markdownlint-cli2.jsonc` applies only to runs from `~`.
 
 No credentials live in this working tree, so `git clean -fdx` is safe here. It
 deletes `.claude/settings.local.json` and `zsh/dot-zsh/completions/`; both are

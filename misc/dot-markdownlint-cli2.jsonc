@@ -1,6 +1,10 @@
+// Read only when markdownlint-cli2 runs from ~; it doesn't search parent
+// dirs, so repos need their own config. Claude-facing files are never linted.
 {
   "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
   "ignores": [
-    "**/CLAUDE.md"
+    "**/CLAUDE.md",
+    "**/CLAUDE.local.md",
+    "**/.claude/**"
   ]
 }

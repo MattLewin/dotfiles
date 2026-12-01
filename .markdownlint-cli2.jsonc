@@ -4,12 +4,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
   "ignores": [
-    // CLAUDE.md is authored for an agent, not a human reader (see f65b333).
+    // Claude-facing files: written for Claude, never formatted or linted.
     "**/CLAUDE.md",
-    // Agent memory files: headingless fragments @-included into
-    // misc/dot-claude/CLAUDE.md and read by Claude, not people. MD041 (first
-    // line must be an H1) is structurally wrong for them.
-    "misc/dot-claude/memory/**"
+    "**/CLAUDE.local.md",
+    ".claude/**",
+    "misc/dot-claude/**"
   ],
   "config": {
     // Prose and tables in these docs are deliberately wider than 80 columns.
