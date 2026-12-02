@@ -49,7 +49,7 @@ Skip what the user already said. Taste signals in the answers → capture (step 
 
 Always `--not genre:re-like` (hand-set RE-style horror). `--not genre:souls-like` for content questions only; for play, souls-likes are second choices (rank below equal fits). Never `--not genre:survival-horror`: Steam's tag also covers liked horror-mood survival games (Subnautica, Project Zomboid). Turn answers into tags, e.g. long series → `--prefer content_fit:story-generator`, stream → `--prefer content_fit:stream-friendly`, short series → `--prefer content_fit:short-arc`, low energy → `--not content_fit:heavy-launch`, chill → `--prefer mood:cozy`. Too many candidates (>40) → add tags; too few → drop one. Tags: `taxonomy.yaml`.
 
-Output: `Name (hours, status, record/again or interviewed, stores, price) [score]`, then tags. `?` = Claude's guess, unconfirmed.
+Output: `Name (hours, status, record/again or interviewed, stores, price) [score]`, then tags. `?` = Claude's guess, unconfirmed. Hours = tracked + user's untracked estimate, shown `542h (500h estimated)`; old favorites may still read low if unestimated.
 
 ### 3. Read, then rank
 
@@ -74,7 +74,7 @@ Top 3–5, ranked. Each: name, hours, price (info only), one or two lines why, i
 
 ### 5. Capture taste signals
 
-Anything the user says about a specific game while asking (enjoyed, friction, would/wouldn't record) → `gs interview-save "<name>" --enjoyed … --friction … --record … --notes …` (only the fields said; existing answers: show and confirm before replacing). A general signal ("I'm done with XCOM-likes", "no more factory games") → edit `taste.md` in the right section, short, dated if it reverses something. Say in one line what was saved where. Then `gs export-html` if anything changed.
+Anything the user says about a specific game while asking (enjoyed, friction, would/wouldn't record) → `gs interview-save "<name>" --enjoyed … --friction … --record … --notes …` (only the fields said; existing answers: show and confirm before replacing). A general signal ("I'm done with XCOM-likes", "no more factory games") → edit `taste.md` in the right section, short, dated if it reverses something. Untracked play ("300 hours on PS3", "lots on Switch") → `gs hours-set "<name>" <hours>` (their number; vague → ask for a rough one), then add a short `# where/why` trailing comment on its line in `extra_hours.yaml` (kept across rewrites); game-specific hours notes go there, not `taste.md`. Many games at once → point them to `/hours` on the review server. Say in one line what was saved where. Then `gs export-html` if anything changed.
 
 Never change a `user` tag or answer; your proposals use `--source claude`.
 
