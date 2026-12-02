@@ -20,7 +20,7 @@ Recommends games from the user's own library, using their facet tags, per-game i
 | --- | --- |
 | "Import my library" | `gs import`, then `gs steam`, `gs igdb`, `gs tag`. Report added/changed/gone. New games: offer to tag/interview. |
 | "Fetch Steam tags" | `gs steam` (and `gs igdb`), then `gs tag`. |
-| "Review the taxonomy" / a facet | `gs review [facet]`, give the URL; user opens it (sandbox blocks `open`). Taxonomy edits: propose only. |
+| "Review the taxonomy" / a facet | `gs review [facet] --lan` (always `--lan`; restarts a running server), as the whole Bash call: no `cd`, `&&` or pipes, so `settings.json` runs it outside the sandbox without a prompt (the sandbox can't stop a server it didn't start). Give the user the LAN / `.local` URLs it prints. Taxonomy edits: propose only. |
 | "Show untagged games" | `gs untagged <facet>` per facet asked; none named → the facets that matter for recs (genre, content_fit). |
 | "Interview me" | Interview flow below. |
 | "Revisit what makes a good let's play" | Show `letsplay.md` criteria, ask what changed, edit criteria, append a dated note with the user's words. |

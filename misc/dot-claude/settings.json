@@ -5,6 +5,8 @@
   },
   "permissions": {
     "allow": [
+      "Bash(uv run game-selector review *)",
+      "Bash(uv run --directory /Users/matt/src/game-selector game-selector review *)",
       "Bash(python3 -c ' *)",
       "Bash(grep -v \"^$\")",
       "Bash(pre-commit install *)",
@@ -172,7 +174,9 @@
       ]
     },
     "excludedCommands": [
-      "mise *"
+      "mise *",
+      "uv run game-selector review *",
+      "uv run --directory /Users/matt/src/game-selector game-selector review *"
     ]
   },
   "tui": "fullscreen",
