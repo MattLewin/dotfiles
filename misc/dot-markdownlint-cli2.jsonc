@@ -6,5 +6,9 @@
     "**/CLAUDE.md",
     "**/CLAUDE.local.md",
     "**/.claude/**"
-  ]
+  ],
+  "config": {
+    // Line length: Prettier keeps prose line breaks as written.
+    "MD013": false
+  }
 }
