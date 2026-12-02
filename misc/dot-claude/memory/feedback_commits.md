@@ -10,6 +10,10 @@ Asked for a message → give it + exact stage/commit command:
 > git add path/to/file && git commit -m "Your message here"
 > ```
 
+## Scope
+
+One concern per commit. Unrelated changes in tree (e.g. user data like an interview vs. a status/docs update) → separate commits, each with own message + command, unasked. User 2026-12-01: "combining concerns".
+
 ## Message content
 
 - Only what changed: no rationale, background, verification notes, files checked and left unmodified.
