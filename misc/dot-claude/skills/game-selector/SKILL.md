@@ -44,10 +44,10 @@ Skip what the user already said. Taste signals in the answers → capture (step 
 `gs shortlist` narrows by tags; it never ranks by taste. Options:
 
 - `--for record` (content questions): recordable only, drops record/again `no`, lists `learn-first` in a trailing section. PlayStation games follow `settings.yaml`; don't pass `--playstation` unless the user asks.
-- `--tag facet:tag` requires (OR within facet, AND across). `--not facet:tag` excludes. `--prefer facet:tag` and `--like "X"` only reorder (score = prefer hits + tags shared with X).
+- `--tag facet:tag` requires (OR within facet, AND across). One tag per flag; repeat the flag (`--tag genre:a --tag genre:b`), no commas. `--not facet:tag` excludes. `--prefer facet:tag` and `--like "X"` only reorder (score = prefer hits + tags shared with X).
 - `--limit N` per section (default 40).
 
-Always `--not genre:souls-like`; `--not genre:survival-horror` unless the user asks for horror. Turn answers into tags, e.g. long series → `--prefer content_fit:story-generator`, stream → `--prefer content_fit:stream-friendly`, short series → `--prefer content_fit:short-arc`, low energy → `--not content_fit:heavy-launch`, chill → `--prefer mood:cozy`. Too many candidates (>40) → add tags; too few → drop one. Tags: `taxonomy.yaml`.
+Always `--not genre:souls-like --not genre:re-like` (hand-set RE-style horror). Never `--not genre:survival-horror`: Steam's tag also covers liked horror-mood survival games (Subnautica, Project Zomboid). Turn answers into tags, e.g. long series → `--prefer content_fit:story-generator`, stream → `--prefer content_fit:stream-friendly`, short series → `--prefer content_fit:short-arc`, low energy → `--not content_fit:heavy-launch`, chill → `--prefer mood:cozy`. Too many candidates (>40) → add tags; too few → drop one. Tags: `taxonomy.yaml`.
 
 Output: `Name (hours, status, record/again or interviewed, stores, price) [score]`, then tags. `?` = Claude's guess, unconfirmed.
 
