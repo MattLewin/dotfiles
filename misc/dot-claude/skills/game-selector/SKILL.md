@@ -54,7 +54,7 @@ Output: `Name (hours, status, record/again or interviewed, stores, price) [score
 ### 3. Read, then rank
 
 - Pick ~10 from the shortlist using `taste.md`; read each one's interview: `gs interview "<name>"`.
-- Rank by fit to the question, `taste.md` (strongest pulls, caveats, hard filters, pluses/minuses) and, for content, `letsplay.md`. Interview answers outrank hours (PlayStation hours include kids' play).
+- Rank by fit to the question, `taste.md` (strongest pulls, caveats, hard filters, pluses/minuses) and, for content, `letsplay.md`. Interview answers outrank hours.
 - Never use price to rank. Never recommend `kind: app`; demos count for little.
 - Content: leave out `again: no`, and played-out games / disliked genres from `taste.md`.
 - A shortlisted game with no interview and real hours → ask 1–3 quick questions (enjoyed, friction, would record) before ranking it; save them (interview flow).
