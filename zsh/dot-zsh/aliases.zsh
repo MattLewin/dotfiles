@@ -219,6 +219,7 @@ random() {
 # Sort review-marker CSVs by timestamp in place, keeping the header row first
 sortmarks() {
   for f in "$@"; do
+    [[ -f $f ]] || { print -ru2 -- "sortmarks: $f: no such file"; continue; }
     { head -n 1 "$f"; tail -n +2 "$f" | LC_ALL=C sort; } > "$f.tmp" || continue
     # Leave already-sorted files (and their mtimes) untouched
     if cmp -s "$f" "$f.tmp"; then
