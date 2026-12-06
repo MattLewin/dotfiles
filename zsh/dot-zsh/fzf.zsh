@@ -55,8 +55,8 @@ function path() {
     local list=$(print -rl -- ${(s/:/)PATH} | rg --color=always '[/]')
 
     if (( $+commands[fzf] )); then
-        $(print "$list" |
-            fzf --ansi --no-sort --reverse --cycle --height=90%)
+        print "$list" |
+            fzf --ansi --no-sort --reverse --cycle --height=90%
     else
         print "$list"
     fi
