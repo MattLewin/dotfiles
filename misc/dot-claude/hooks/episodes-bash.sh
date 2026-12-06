@@ -14,6 +14,7 @@ for s in '2>/dev/null' '2>&1' '=>' '->'; do plain=${plain//"$s"/}; done
 segments=$(printf '%s\n' "$cmd" | tr '|' '\n' | sed -E 's/^[[:space:]]+//')
 
 reason=
+# shellcheck disable=SC2016  # the $( check matches a literal $(, not an expansion
 if [[ $cmd == *$'\n'* ]]; then
   reason="multi-line command or heredoc"
 elif [[ $plain == *'&&'* || $plain == *'||'* || $plain == *';'* ]]; then

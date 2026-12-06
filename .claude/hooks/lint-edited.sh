@@ -31,7 +31,7 @@ case "$rel" in
     have shellcheck && { out=$(shellcheck -e SC1091 -s bash "$rel" 2>&1) || fail "$out"; }
     have shfmt && { out=$(shfmt -d -ln bash -i 2 -ci "$rel" 2>&1) || fail "$out"; }
     ;;
-  *.sh | misc/scripts/dotfiles-healthcheck)
+  *.sh | misc/scripts/dotfiles-healthcheck | githooks/pre-commit)
     have shellcheck && { out=$(shellcheck -e SC1091 "$rel" 2>&1) || fail "$out"; }
     have shfmt && { out=$(shfmt -d -i 2 -ci "$rel" 2>&1) || fail "$out"; }
     ;;

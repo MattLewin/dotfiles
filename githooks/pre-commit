@@ -13,10 +13,10 @@ repo_root=$(git rev-parse --show-toplevel)
 #
 # Known, reviewed findings are listed in .gitleaksignore.
 if command -v gitleaks >/dev/null 2>&1; then
-	gitleaks git --staged --no-banner --redact "$repo_root"
+  gitleaks git --staged --no-banner --redact "$repo_root"
 else
-	echo "pre-commit: gitleaks not installed; skipping secret scan" >&2
-	echo "pre-commit: install it with \`brew bundle\`" >&2
+  echo "pre-commit: gitleaks not installed; skipping secret scan" >&2
+  echo "pre-commit: install it with \`brew bundle\`" >&2
 fi
 
 exec make -C "$repo_root" --no-print-directory lint

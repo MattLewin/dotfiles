@@ -17,7 +17,8 @@ all: $(ALL)
 # sh/bash scripts. install-launch-agents.sh + dnd_enabled are zsh, systeminfo.sh is sourced zsh -- all linted by zsh -n below
 SH_SCRIPTS=$(INSTALL_SCRIPTS_DIR)/install-homebrew.sh $(INSTALL_SCRIPTS_DIR)/bootstrap-local.sh \
 	misc/scripts/dotfiles-healthcheck misc/dot-claude/statusline.sh \
-	.claude/hooks/lint-edited.sh
+	.claude/hooks/lint-edited.sh githooks/pre-commit \
+	misc/dot-claude/hooks/block-bash.sh misc/dot-claude/hooks/episodes-bash.sh
 BASH_SCRIPTS=bash/dot-bashrc bash/dot-bash_profile
 ZSH_FILES=zsh/dot-zshenv zsh/dot-zshrc zsh/dot-zprofile zsh/dot-zlogin zsh/dot-zsh/systeminfo.sh \
 	$(INSTALL_SCRIPTS_DIR)/install-launch-agents.sh misc/scripts/dnd_enabled
