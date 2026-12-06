@@ -29,6 +29,8 @@ Recommends games from the user's own library, using their facet tags, per-game i
 | "I loved X, what else?" / "what should I play?" | Recommend: play like X. |
 | "Include store games" / "what should I buy?" | Recommend as asked, plus store games (Store games below). |
 | "Where should I buy X?" / "Is X on GOG?" | `gs store "<X>"`; relay buy line + reason. |
+| "My next/current series is X" / "starting X" | Status line in `taste.md` (Series status below). |
+| "Finished/dropped/paused X" / notable stream | Debrief below. |
 
 ## Recommending
 
@@ -58,6 +60,7 @@ Output: `Name (hours, status, record/again or interviewed, stores, price) [score
 - Rank by fit to the question, `taste.md` (strongest pulls, caveats, hard filters, pluses/minuses) and, for content, `letsplay.md`. Interview answers outrank hours.
 - Never use price to rank. Never recommend `kind: app`; demos count for little.
 - Content: leave out `again: no`, and played-out games / disliked genres from `taste.md`.
+- Content: check `taste.md` series status (next/current/unfinished). Never pitch the next/current game as new; weigh variety against its genre (back-to-back same genre = stack, cf. XCOM-likes). Unfinished projects may be a pick ("resume X").
 - A shortlisted game with no interview and real hours → ask 1–3 quick questions (enjoyed, friction, would record) before ranking it; save them (interview flow).
 - Untagged gap + uninterviewed + `opaque-systems`/`heavy-launch` → ask whether they feel ready; save the answer as a gap tag (`gs tag-set "<name>" confidence_gap <tag> --source claude`) or none.
 
@@ -89,6 +92,26 @@ Then save the answer for the browse page's Recommendations view: `gs rec-save "<
 Anything the user says about a specific game while asking (enjoyed, friction, would/wouldn't record) → `gs interview-save "<name>" --enjoyed … --friction … --record … --notes …` (only the fields said; existing answers: show and confirm before replacing). A general signal ("I'm done with XCOM-likes", "no more factory games") → edit `taste.md` in the right section, short, dated if it reverses something. Untracked play ("300 hours on PS3", "lots on Switch") → `gs hours-set "<name>" <hours>` (their number; vague → ask for a rough one), then add a short `# where/why` trailing comment on its line in `extra_hours.yaml` (kept across rewrites); game-specific hours notes go there, not `taste.md`. Many games at once → point them to `/hours` on the review server. Say in one line what was saved where. Then `gs export-html` if anything changed.
 
 Never change a `user` tag or answer; your proposals use `--source claude`.
+
+## Series status and debrief
+
+**Series status:** `taste.md` → "Recorded or streamed" holds dated lines: next, current, unfinished (resume). User names a next/started game → add/update its line (format, episode length if said). Started → next becomes current. One line per game; move it on status change, don't duplicate.
+
+**Debrief** (series finished, dropped or paused; or a stream the user calls notable): one short message, skip what they already said:
+
+1. What worked: moments enjoyed, what viewers responded to.
+2. What stalled or dragged: editing load, episode count, pacing.
+3. Against the plan: goal ladder, episode length, setup effort.
+4. Make content with it again?
+5. Anything that changes a general rule?
+
+Save:
+
+- Verbatim answers → dated note at end of `letsplay.md` (`### YYYY-MM-DD: <game> debrief`, "The answers as given.").
+- Game → `gs interview-save "<name>" --record did --again … --notes …` (show existing answers, confirm before replacing `user` ones).
+- General lessons → `taste.md` and, if a criterion changes, `letsplay.md` criteria; short, dated if reversing something.
+- Status line → finished/dropped: off "current"; into "Played out" if spent, "Unfinished projects" if paused.
+- Then `gs export-html`. Say in one line what was saved where.
 
 ## Interview flow ("Interview me")
 
