@@ -37,7 +37,7 @@ alias zzz='echo hi'
 path=("$stub_dir" /usr/bin /bin); rehash
 out=$(aliases foo); rc=$?
 check "returns 0 on a selection" test $rc -eq 0
-check "prints the alias name only" test "$out" = zzz
+check "prints the whole alias line" test "$out" = "zzz='echo hi'"
 check "uses fzf's built-in tmux mode" test "${$(<"$calls")#--tmux }" != "$(<"$calls")"
 check "passes the query through" test "${$(<"$calls")#*--query=foo}" != "$(<"$calls")"
 

@@ -10,12 +10,12 @@ aliases() {
   (( $+commands[rg] )) || { print -r -- "aliases: ripgrep (rg) not found" >&2; return 127; }
   (( $+commands[fzf] )) || { print -r -- "aliases: fzf not found" >&2; return 127; }
 
-  # --tmux opens a popup inside tmux and is ignored outside it
+  # --tmux opens a popup inside tmux and is ignored outside it.
+  # Prints each selected line whole (name='definition'), as fzf shows it.
   local sel
   sel=$( alias | \
          rg --color=always '^[^=]+' | \
-         fzf --tmux --ansi --reverse --cycle --height=90% --query="${1:-}" --multi --select-1 --exit-0 | \
-         cut -d '=' -f 1 ) || return 1
+         fzf --tmux --ansi --reverse --cycle --height=90% --query="${1:-}" --multi --select-1 --exit-0 ) || return 1
 
   print -r -- "$sel"
 }

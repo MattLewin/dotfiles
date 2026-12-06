@@ -150,7 +150,7 @@ they're inert when the tool isn't installed.
 
 | File                      | What it does                                                                                                                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `aliases.plugin.zsh`      | `aliases` — fuzzy-pick an alias name with `rg` + `fzf --tmux`                                                                                                                                           |
+| `aliases.plugin.zsh`      | `aliases` — fuzzy-pick aliases with `rg` + `fzf --tmux`; prints each `name='definition'` line                                                                                                           |
 | `bat.plugin.zsh`          | `cat`→`bat` (tty only); `catp` / `catn` / `catc` variants                                                                                                                                               |
 | `bg-git-fetch.plugin.zsh` | Quiet `git fetch` on the zsh `periodic()` hook when idle inside a repo; `BG_GIT_FETCH_PERIOD` (default 300s)                                                                                            |
 | `brew.plugin.zsh`         | `brew` wrapper: `brew uses` → `--installed --recursive`; `brew requested` → formulae installed on request plus casks, in columns; bare `brew outdated` → completion-friendly name list                  |
