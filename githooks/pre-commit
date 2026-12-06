@@ -5,11 +5,11 @@ set -eu
 
 repo_root=$(git rev-parse --show-toplevel)
 
-# Scan staged content for credentials first. This is the last checkpoint
-# before a secret enters history, and it matters more here than in most
-# repos: ~/.config is a symlink to misc/dot-config, so live credentials
-# (gh, op, 1Password) physically sit inside this working tree and are kept
-# out of git only by the allowlist in misc/dot-config/.gitignore.
+# Scan staged content for credentials first: the last checkpoint before a
+# secret enters history. Folded stow packages put tool-written files inside
+# this working tree (~/.claude/memory, ~/.claude/hooks), and a package dir
+# that folds by accident could route a tool's credentials here too;
+# misc/dot-config/.gitignore keeps a backstop list for that case.
 #
 # Known, reviewed findings are listed in .gitleaksignore.
 if command -v gitleaks >/dev/null 2>&1; then
