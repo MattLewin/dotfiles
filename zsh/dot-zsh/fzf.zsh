@@ -4,6 +4,9 @@
 # probes) has no stdin, so any fzf call here would block forever.
 [[ -t 0 ]] || return 0
 
+# rg here only colors list entries: --no-config keeps ~/.ripgreprc's
+# line/column numbers and long-line truncation out of fzf's input.
+
 # fuzzy list commands/aliases/functions with safe preview
 function cmd() {
   local sel
@@ -34,7 +37,7 @@ if (( $+commands[rg] )) && [[ -n "${BREW_PREFIX}" ]]
 then
     function brewlist() {
       result=$(brew list --versions |
-        rg --color=always '^[^ ]+' |
+        rg --no-config --color=always '^[^ ]+' |
         fzf --ansi --reverse --cycle |
         cut -d " " -f 1 |
         xargs)
@@ -46,13 +49,13 @@ fi
 
 function gemlist() {
   gem list |
-    rg --color=always '^[^ ]+' |
+    rg --no-config --color=always '^[^ ]+' |
     fzf --ansi --reverse
 }
 
 unalias path >/dev/null 2>&1
 function path() {
-    local list=$(print -rl -- ${(s/:/)PATH} | rg --color=always '[/]')
+    local list=$(print -rl -- ${(s/:/)PATH} | rg --no-config --color=always '[/]')
 
     if (( $+commands[fzf] )); then
         print "$list" |
@@ -67,7 +70,7 @@ if (( $+commands[uv] )); then
   # environment; preview with `uv pip show`. Prints the package name.
   function piplist() {
     uv pip tree --depth 0 2>/dev/null |
-      rg --color=always '^[^ ]+' |
+      rg --no-config --color=always '^[^ ]+' |
       fzf --ansi --reverse --cycle \
         --preview-window=70% \
         --preview='uv pip show {1}' |
@@ -76,7 +79,7 @@ if (( $+commands[uv] )); then
 fi
 
 # Overwrite env with colorized output
-alias env="noglob env | sort --unique | rg --color=always '^[^=]+' | fzf --ansi --reverse --cycle --height=90%"
+alias env="noglob env | sort --unique | rg --no-config --color=always '^[^=]+' | fzf --ansi --reverse --cycle --height=90%"
 
 # Interactive history
 function ih() {
@@ -88,7 +91,7 @@ function ih() {
     fc_command="fc -ln -${1:-1000}"
   fi
 
-  eval "${fc_command}" | sort -u | rg --color=always '^[^ ]+' | fzf --reverse --cycle --height=90% --ansi
+  eval "${fc_command}" | sort -u | rg --no-config --color=always '^[^ ]+' | fzf --reverse --cycle --height=90% --ansi
 }
 
 # Display all zsh functions (excluding _*) and select one to view its definition

@@ -17,9 +17,11 @@ stub_dir=$(mktemp -d)
 trap 'rm -rf "$stub_dir"' EXIT
 calls="$stub_dir/calls"
 
-# Fake rg passes input through; fake fzf logs its args and picks the first line
+# Fake rg passes input through, but like ~/.ripgreprc's --line-number --column
+# it prefixes "1:1:" unless called with --no-config. Fake fzf logs its args and
+# picks the first line.
 print -r -- '#!/bin/sh
-cat' >"$stub_dir/rg"
+case " $* " in *" --no-config "*) cat ;; *) sed "s/^/1:1:/" ;; esac' >"$stub_dir/rg"
 cat >"$stub_dir/fzf" <<EOF
 #!/bin/sh
 for a in "\$@"; do echo "fzf: \$a" >>"$calls"; done

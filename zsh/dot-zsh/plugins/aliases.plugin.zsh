@@ -12,9 +12,11 @@ aliases() {
 
   # --tmux opens a popup inside tmux and is ignored outside it.
   # Prints each selected line whole (name='definition'), as fzf shows it.
+  # rg only colors names: --no-config keeps ~/.ripgreprc's line/column
+  # numbers and long-line truncation out of the list.
   local sel
   sel=$( alias | \
-         rg --color=always '^[^=]+' | \
+         rg --no-config --color=always '^[^=]+' | \
          fzf --tmux --ansi --reverse --cycle --height=90% --query="${1:-}" --multi --select-1 --exit-0 ) || return 1
 
   print -r -- "$sel"
