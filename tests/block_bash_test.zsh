@@ -3,6 +3,10 @@
 # blocks bare pip/pipx. Feeds it hook JSON; nothing is installed or run.
 # Run with `make test`.
 
+for tool in jq bash; do
+    (( $+commands[$tool] )) || { print "(skipped: $tool not installed)"; exit 0; }
+done
+
 hook="${0:A:h}/../misc/dot-claude/hooks/block-bash.sh"
 
 failures=0
@@ -85,8 +89,13 @@ allow_cases=(
     'ls ~/.local/bin'
 )
 
-for c in $block_cases; do check "blocks: ${c//$'\n'/⏎}" blocks "$c"; done
-for c in $allow_cases; do check "allows: ${c//$'\n'/⏎}" allows "$c"; done
+# These need shfmt's parser; without it the hook only has the text fallback
+if (( $+commands[shfmt] )); then
+    for c in $block_cases; do check "blocks: ${c//$'\n'/⏎}" blocks "$c"; done
+    for c in $allow_cases; do check "allows: ${c//$'\n'/⏎}" allows "$c"; done
+else
+    print "(skipped: shfmt not installed; parser cases)"
+fi
 
 err=$(jq -n '{tool_input: {command: "pip install x"}}' | bash "$hook" 2>&1 >/dev/null)
 check "says to use uv" test "${err#*use uv instead}" != "$err"

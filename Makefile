@@ -62,7 +62,8 @@ endif
 	@stow -n --dotfiles --target "${HOME}/" $(STOW_IGNORE) $(STOW_PACKAGES)
 
 test:
-	@for f in tests/*_test.zsh; do echo "--- $$f ---"; zsh -f "$$f" || exit 1; done
+	@command -v zsh >/dev/null 2>&1 || { echo "(skipped: zsh not installed)"; exit 0; }; \
+	for f in tests/*_test.zsh; do echo "--- $$f ---"; zsh -f "$$f" || exit 1; done
 
 # stow's --ignore matches basenames at EVERY level of a package, not just its
 # root. A broad "^(?!dot).*$" pattern therefore ignores every file nested

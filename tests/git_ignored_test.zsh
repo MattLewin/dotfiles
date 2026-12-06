@@ -3,6 +3,8 @@
 # throwaway repo with the tracked gitconfig as the only global config.
 # Run with `make test`.
 
+(( $+commands[git] )) || { print "(skipped: git not installed)"; exit 0; }
+
 export GIT_CONFIG_GLOBAL="${0:A:h}/../git/dot-gitconfig"
 export GIT_CONFIG_NOSYSTEM=1
 

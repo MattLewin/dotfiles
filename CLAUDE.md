@@ -73,10 +73,11 @@ Untracked: `~/.claude/settings.local.json` (machine-local permissions, model set
 
 ## Lint & commit hooks
 
-`githooks/pre-commit` (wired by `make githooks`; `git commit --no-verify` bypasses both):
+`githooks/pre-commit` (wired by `make githooks`; `git commit --no-verify` bypasses all):
 
 1. `gitleaks git --staged`. Reviewed non-actionable findings → `.gitleaksignore`.
 2. `make lint`. Each check skips if its tool is missing (passes without fish/markdownlint-cli2). `markdownlint-cli2` from mise; non-interactive shells reach it via shims dir `zsh/dot-zshenv` puts on `PATH`, else check silently skips.
+3. `make test` (~6s). Tests needing a non-stubbed tool (`jq`, `git`, `make`, `shfmt`) print `(skipped: X not installed)` and pass; new such test → same guard, case in `tests/test_guards_test.zsh`. Runs working tree, not staged snapshot: split commits → verify each via `git archive <sha> | tar -x`, run tests there.
 
 markdownlint: Claude-facing files excluded via `ignores` in `.markdownlint-cli2.jsonc`. cli2 reads config from cwd only (no parent search), so `~/.markdownlint-cli2.jsonc` (`misc/dot-markdownlint-cli2.jsonc`) applies only to runs from `~`.
 

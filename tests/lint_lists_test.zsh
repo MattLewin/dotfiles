@@ -5,6 +5,10 @@
 
 setopt extendedglob
 
+for tool in jq make git; do
+    (( $+commands[$tool] )) || { print "(skipped: $tool not installed)"; exit 0; }
+done
+
 root="${0:A:h}/.."
 lint_hook="$root/.claude/hooks/lint-edited.sh"
 

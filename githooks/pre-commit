@@ -1,5 +1,5 @@
 #!/bin/sh
-# Run a secret scan and the repo linters before every commit.
+# Run a secret scan, the repo linters and the tests before every commit.
 # Bypass with `git commit --no-verify`.
 set -eu
 
@@ -19,4 +19,4 @@ else
   echo "pre-commit: install it with \`brew bundle\`" >&2
 fi
 
-exec make -C "$repo_root" --no-print-directory lint
+exec make -C "$repo_root" --no-print-directory lint test
