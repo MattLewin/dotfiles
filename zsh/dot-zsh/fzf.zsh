@@ -62,29 +62,18 @@ function path() {
     fi
 }
 
-function piplist() {
-  # pip list just the installed packages without its dependencies
-  pip_list=$(pip list --not-required)
-
-  printf "%s\n%s\n" " -- pip list --" "$pip_list" |
-    rg --color=always '^[^ ]+' |
-    fzf --ansi --reverse --cycle \
-      --preview-window=70% \
-      --preview=" echo {} | cut -d \" \" -f 1 | xargs pip show " |
-    xargs
-}
-
-function pip3list() {
-  # pip3 list just the installed packages without its dependencies
-  pip3_list=$(pip3 list --not-required)
-
-  printf "%s\n%s\n" " -- pip3 list --" "$pip3_list" |
-    rg --color=always '^[^ ]+' |
-    fzf --ansi --reverse --cycle \
-      --preview-window=70% \
-      --preview=" echo {} | cut -d \" \" -f 1 | xargs pip3 show " |
-    xargs
-}
+if (( $+commands[uv] )); then
+  # Pick a top-level package (nothing else depends on it) in the current
+  # environment; preview with `uv pip show`. Prints the package name.
+  function piplist() {
+    uv pip tree --depth 0 2>/dev/null |
+      rg --color=always '^[^ ]+' |
+      fzf --ansi --reverse --cycle \
+        --preview-window=70% \
+        --preview='uv pip show {1}' |
+      cut -d ' ' -f 1
+  }
+fi
 
 # Overwrite env with colorized output
 alias env="noglob env | sort --unique | rg --color=always '^[^=]+' | fzf --ansi --reverse --cycle --height=90%"
