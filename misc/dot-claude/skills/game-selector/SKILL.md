@@ -72,6 +72,8 @@ Top 3–5, ranked. Each: name, hours, price (info only), one or two lines why, i
 - Easy to start beats perfect; say if a pick has a heavy launch.
 - End by inviting push-back ("less grindy", "shorter") and re-rank from the same shortlist or a new one.
 
+Then save the answer for the browse page's Recommendations view: `gs rec-save "<the request, one line>" --for play|record --pick "<name>" "<why, one line>"` per ranked pick, best first (not the `learn-first` line), then `gs export-html`. Re-rank after push-back → save again, request noting the change ("…, less grindy"). Don't mention saving unless it fails.
+
 ### 5. Capture taste signals
 
 Anything the user says about a specific game while asking (enjoyed, friction, would/wouldn't record) → `gs interview-save "<name>" --enjoyed … --friction … --record … --notes …` (only the fields said; existing answers: show and confirm before replacing). A general signal ("I'm done with XCOM-likes", "no more factory games") → edit `taste.md` in the right section, short, dated if it reverses something. Untracked play ("300 hours on PS3", "lots on Switch") → `gs hours-set "<name>" <hours>` (their number; vague → ask for a rough one), then add a short `# where/why` trailing comment on its line in `extra_hours.yaml` (kept across rewrites); game-specific hours notes go there, not `taste.md`. Many games at once → point them to `/hours` on the review server. Say in one line what was saved where. Then `gs export-html` if anything changed.
