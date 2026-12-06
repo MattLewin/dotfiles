@@ -8,12 +8,13 @@ fi
 aliases() {
   # Hard requirement checks (no fallbacks)
   (( $+commands[rg] )) || { print -r -- "aliases: ripgrep (rg) not found" >&2; return 127; }
-  (( $+commands[fzf-tmux] )) || { print -r -- "aliases: fzf-tmux not found" >&2; return 127; }
+  (( $+commands[fzf] )) || { print -r -- "aliases: fzf not found" >&2; return 127; }
 
+  # --tmux opens a popup inside tmux and is ignored outside it
   local sel
   sel=$( alias | \
          rg --color=always '^[^=]+' | \
-         fzf-tmux --ansi --reverse --cycle --height=90% --query="${1:-}" --multi --select-1 --exit-0 | \
+         fzf --tmux --ansi --reverse --cycle --height=90% --query="${1:-}" --multi --select-1 --exit-0 | \
          cut -d '=' -f 1 ) || return 1
 
   print -r -- "$sel"
