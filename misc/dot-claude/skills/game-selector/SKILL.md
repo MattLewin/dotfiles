@@ -27,7 +27,8 @@ Recommends games from the user's own library, using their facet tags, per-game i
 | "What would make a good let's play?" | Recommend: good let's play. |
 | "Something like X to make content with" | Recommend: content like X. |
 | "I loved X, what else?" / "what should I play?" | Recommend: play like X. |
-| "Include store games" | Not built (phase 6). Say so; answer from the library. |
+| "Include store games" / "what should I buy?" | Recommend as asked, plus store games (Store games below). |
+| "Where should I buy X?" / "Is X on GOG?" | `gs store "<X>"`; relay buy line + reason. |
 
 ## Recommending
 
@@ -73,6 +74,14 @@ Top 3–5, ranked. Each: name, hours, price (info only), one or two lines why, i
 - End by inviting push-back ("less grindy", "shorter") and re-rank from the same shortlist or a new one.
 
 Then save the answer for the browse page's Recommendations view: `gs rec-save "<the request, one line>" --for play|record --pick "<name>" "<why, one line>"` per ranked pick, best first (not the `learn-first` line), then `gs export-html`. Re-rank after push-back → save again, request noting the change ("…, less grindy"). Don't mention saving unless it fails.
+
+### Store games (only when asked: "include store games", "what should I buy")
+
+- Library first: owned games rank above store games at similar fit.
+- Candidates = games Claude knows fit `taste.md` + the request (same filters as library picks: no RE-style horror, etc.). ~5–8 names, then `gs store "<A>" "<B>" …` (one call). Releases after Claude's knowledge cutoff aren't covered; say so if the user wants new releases.
+- Per name it prints: `OWNED` (drop as store pick: it's a library pick; `OWNED on PlayStation only` → store pick only when a PC copy matters, e.g. recording), buy store + price + reason, both stores' prices, online multiplayer, top Steam tags (check fit). `Not on <store> under this name; its search found: …` → rerun with the store's exact title if it's the same game (e.g. "— Remastered"); `Can't buy` → drop.
+- Buy rule is the tool's: cheapest, tie → `store_preference`; Steam only when a Steam license is needed for online play with friends (GOG version lacks multiplayer, or no GOG–Steam cross-play sentence on PCGamingWiki). Relay it; don't re-decide. Exception: `GOG-Steam cross-play: not found` but Claude knows GOG and Steam copies play together → say so, note GOG price as the likely better buy. Price still never ranks.
+- Answer: store picks in their own list after library picks, each labeled "not owned · buy on <store> <price>" + why. Save them with `rec-save` under their store name (page shows not owned + buy link).
 
 ### 5. Capture taste signals
 
