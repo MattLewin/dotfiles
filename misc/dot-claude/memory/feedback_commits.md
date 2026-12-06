@@ -26,4 +26,4 @@ One concern per commit. Unrelated changes in tree (e.g. user data like an interv
 
 ## Attribution
 
-`Co-Authored-By` trailer only with a body; subject-only → no trailer (it would outweigh the message). Amending to remove a trailer: touch only the commit user names.
+`Co-Authored-By` trailer only when body has ≥3 lines; shorter body or subject-only → no trailer (it would outweigh the message). User 2026-12-05. Amending to remove a trailer: touch only the commit user names.
