@@ -7,11 +7,24 @@ alias dirsc='builtin dirs -c'
 alias hgrep='fc -il 0 | grep'
 alias hrg='fc -il 0 | rg'
 alias nslookup6='nslookup -querytype=AAAA'
-alias pbc='clippy --text'
 alias pdftotext='pdftotext -layout'
 alias ping="ping -c 5"
 alias ping6='ping6 -c 5'
 alias stat='zstat -s'
+
+# Copy files or stdin to the clipboard: `pbc file...` or `cmd | pbc`.
+# Over SSH (e.g. Termius) the client's clipboard gets it too, via OSC 52:
+# tmux forwards it with `load-buffer -w`; otherwise it goes straight to the tty.
+function pbc() {
+  local data
+  data=$(cat -- "$@") || return
+  print -rn -- "$data" | pbcopy
+  if [[ -n $TMUX ]]; then
+    print -rn -- "$data" | tmux load-buffer -w -
+  elif [[ -n $SSH_TTY ]]; then
+    printf '\e]52;c;%s\a' "$(print -rn -- "$data" | base64 | tr -d '\n')" >"$SSH_TTY"
+  fi
+}
 
 #
 # Global aliases
