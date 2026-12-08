@@ -10,3 +10,4 @@
 - [uv, not pip/pipx](feedback_uv.md) — `uv pip`/`uv tool`/`uvx`; hook-enforced
 - [Edit, not sed](feedback_edit_not_sed.md) — Edit/Write, never `sed -i`/`awk`/`echo >>`
 - [Machines](user_machines.md) — Mac M2 Air (arm64), Unraid + Windows PC (x86_64)
+- [NASty](reference_nasty.md) — Unraid box; ssh only via user's ControlMaster socket; dhcpcd -4/-6 refresh

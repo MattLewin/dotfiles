@@ -1,7 +1,7 @@
 User's machines:
 
 - Mac: MacBook Air M2, Apple Silicon `arm64` (`linux/arm64` in Docker). No Rosetta, never will be; don't suggest it.
-- Unraid server: x86_64 (`linux/amd64`); hosts Docker containers.
+- Unraid server "NASty": x86_64 (`linux/amd64`); hosts Docker containers. Access: reference_nasty.md.
 - Windows PC: x86_64.
 
 **Why:** builds, binaries, container images from one machine may not run on another.

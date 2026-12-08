@@ -10,3 +10,4 @@
 @~/.claude/memory/feedback_claude_md_ownership.md
 @~/.claude/memory/feedback_edit_not_sed.md
 @~/.claude/memory/user_machines.md
+@~/.claude/memory/reference_nasty.md
