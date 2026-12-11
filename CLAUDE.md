@@ -59,7 +59,7 @@ Tracked:
 - `mods/<name>/`: local hook plugins, loaded by `CLAUDE_CODE_PLUGIN_DIRS` in `settings.json` `env` (one path per mod, `:`-separated). Engine-written `.claude-plugin/types/` gitignored.
 - `skills/<name>/`: global skills (`/terse-claude`).
 - `memory/*.md`: working prefs; `CLAUDE.md` `@`-includes all but `MEMORY.md`. Folded, so a new file there is already tracked; add its `@`-include + `MEMORY.md` line.
-- `settings.json`: portable only — permissions, plugins, status line, tui, notifications, `block-bash.sh` hook.
+- `settings.json`: portable only — permissions, plugins, sandbox, status line, tui, notifications, `block-bash.sh` hook. macOS-only keys (`sandbox.allowNewRepositories`) fine here: ignored elsewhere.
 
 Untracked: `~/.claude/settings.local.json` (machine-local permissions, model settings); `plugins/installed_plugins.json` (runtime state: commit SHAs, absolute paths, timestamps).
 

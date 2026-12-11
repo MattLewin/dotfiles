@@ -115,7 +115,6 @@
       "Bash(sed -i*)",
       "Bash(sed --in-place*)"
     ],
-    "defaultMode": "auto",
     "additionalDirectories": [
       "/Users/matt/.claude"
     ]
@@ -193,6 +192,7 @@
     }
   },
   "sandbox": {
+    "allowNewRepositories": true,
     "enabled": true,
     "network": {
       "allowedDomains": [
