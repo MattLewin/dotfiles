@@ -56,6 +56,7 @@ Tracked:
 
 - `CLAUDE.md`, `keybindings.json`, `statusline.sh`.
 - `hooks/block-bash.sh`: global PreToolUse hook, blocks bare `pip`/`pipx`.
+- `hooks/episodes-bash.sh`: Episodes project's PreToolUse(Bash) hook (registered in `/Volumes/Sharing/Episodes/.claude/settings.local.json`); refuses shell forms that always prompt.
 - `mods/<name>/`: local hook plugins, loaded by `CLAUDE_CODE_PLUGIN_DIRS` in `settings.json` `env` (one path per mod, `:`-separated). Engine-written `.claude-plugin/types/` gitignored.
 - `skills/<name>/`: global skills (`/terse-claude`).
 - `memory/*.md`: working prefs; `CLAUDE.md` `@`-includes all but `MEMORY.md`. Folded, so a new file there is already tracked; add its `@`-include + `MEMORY.md` line.

@@ -16,21 +16,19 @@ Recommends games from the user's own library, using their facet tags, per-game i
 
 ## What the user says → what to do
 
-| Request | Do |
-| --- | --- |
-| "Import my library" | `gs import`, then `gs steam`, `gs igdb`, `gs tag`. Report added/changed/gone. New games: offer to tag/interview. |
-| "Fetch Steam tags" | `gs steam` (and `gs igdb`), then `gs tag`. |
-| "Review the taxonomy" / a facet | `gs review [facet] --lan` (always `--lan`; restarts a running server), as the whole Bash call: no `cd`, `&&` or pipes, so `settings.json` runs it outside the sandbox without a prompt (the sandbox can't stop a server it didn't start). Give the user the LAN / `.local` URLs it prints. Taxonomy edits: propose only. |
-| "Show untagged games" | `gs untagged <facet>` per facet asked; none named → the facets that matter for recs (genre, content_fit). |
-| "Interview me" | Interview flow below. |
-| "Revisit what makes a good let's play" | Show `letsplay.md` criteria, ask what changed, edit criteria, append a dated note with the user's words. |
-| "What would make a good let's play?" | Recommend: good let's play. |
-| "Something like X to make content with" | Recommend: content like X. |
-| "I loved X, what else?" / "what should I play?" | Recommend: play like X. |
-| "Include store games" / "what should I buy?" | Recommend as asked, plus store games (Store games below). |
-| "Where should I buy X?" / "Is X on GOG?" | `gs store "<X>"`; relay buy line + reason. |
-| "My next/current series is X" / "starting X" | Status line in `taste.md` (Series status below). |
-| "Finished/dropped/paused X" / notable stream | Debrief below. |
+- "Import my library" → `gs import`, then `gs steam`, `gs igdb`, `gs tag`. Report added/changed/gone. New games: offer to tag/interview.
+- "Fetch Steam tags" → `gs steam` (and `gs igdb`), then `gs tag`.
+- "Review the taxonomy" / a facet → `gs review [facet] --lan` (always `--lan`; restarts a running server), as the whole Bash call: no `cd`, `&&` or pipes, so `settings.json` runs it outside the sandbox without a prompt (the sandbox can't stop a server it didn't start). Give the user the LAN / `.local` URLs it prints. Taxonomy edits: propose only.
+- "Show untagged games" → `gs untagged <facet>` per facet asked; none named → the facets that matter for recs (genre, content_fit).
+- "Interview me" → Interview flow below.
+- "Revisit what makes a good let's play" → show `letsplay.md` criteria, ask what changed, edit criteria, append a dated note with the user's words.
+- "What would make a good let's play?" → Recommend: good let's play.
+- "Something like X to make content with" → Recommend: content like X.
+- "I loved X, what else?" / "what should I play?" → Recommend: play like X.
+- "Include store games" / "what should I buy?" → Recommend as asked, plus store games (Store games below).
+- "Where should I buy X?" / "Is X on GOG?" → `gs store "<X>"`; relay buy line + reason.
+- "My next/current series is X" / "starting X" → status line in `taste.md` (Series status below).
+- "Finished/dropped/paused X" / notable stream → Debrief below.
 
 ## Recommending
 

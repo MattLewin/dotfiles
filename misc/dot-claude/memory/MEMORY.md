@@ -2,7 +2,7 @@
 
 - [Subagents](feedback_subagent_usage.md) — minimize; Haiku for lightweight ones
 - [Efficiency](feedback_efficiency.md) — targeted reads/searches, no re-reads, proportional effort, suggest /compact
-- [Commits](feedback_commits.md) — no git/commit messages unless asked; terse; trailer only with body
+- [Commits](feedback_commits.md) — no git/commit messages unless asked; one concern each; no how-to in body; trailer only with ≥3-line body
 - [Response style](feedback_response_style.md) — explain before acting; no recaps; status per phase
 - [Tests](feedback_test_coverage.md) — code changes ship with tests same turn
 - [Markdown formatting](feedback_markdown_formatting.md) — non-Claude .md: `prettier --write` then `markdownlint-cli2`, unless repo has own formatter
