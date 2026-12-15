@@ -17,9 +17,10 @@ One concern per commit. Unrelated changes in tree (e.g. user data like an interv
 ## Message content
 
 - Only what changed: no rationale, background, verification notes, files checked and left unmodified.
-- Follow repo's subject-line convention. Body only if subject can't carry the change; terse list, not prose.
+- Follow repo's subject-line convention. Body (if any) = very succinct summary of functionality changes. No how-to/usage instructions, no restating what README documents. No line cap. User 2026-12-14.
 - Never mention doc updates (README, CLAUDE.md, docstrings); assumed. Still stage them.
 - Subject = change that matters most, even if git can't see it: real change outside tree (symlink, stow fold, local setup) with staged docs only recording it → subject names that change, not the incidental edit. Check subject matches session's main change.
+- Commit = output of a skill run (e.g. `/terse-claude`) → subject names the run: "Run /terse-claude on the repo". User 2026-12-14.
 - Rationale worth keeping → README/CLAUDE.md in same commit; tell user in chat.
 
 **Why:** commit message is a fixed record of one change; rationale there is unfindable, goes stale; length buries change in `git log`.
