@@ -61,6 +61,7 @@ Tracked:
 - `skills/<name>/`: global skills (`/terse-claude`).
 - `memory/*.md`: working prefs; `CLAUDE.md` `@`-includes all but `MEMORY.md`. Folded, so a new file there is already tracked; add its `@`-include + `MEMORY.md` line.
 - `settings.json`: portable only — permissions, plugins, sandbox, status line, tui, notifications, `block-bash.sh` hook. macOS-only keys (`sandbox.allowNewRepositories`) fine here: ignored elsewhere.
+  - `env.CLAUDE_CODE_SUBPROCESS_ENV_SCRUB=1` (strips tokens from subprocess env) forces launch into default mode; `--permission-mode auto` overridden. Hook `setMode: auto` ignored too (user tested). Shift+Tab into auto mid-session works, scrub stays. Don't add `=0` alias.
 
 Untracked: `~/.claude/settings.local.json` (machine-local permissions, model settings); `plugins/installed_plugins.json` (runtime state: commit SHAs, absolute paths, timestamps).
 
