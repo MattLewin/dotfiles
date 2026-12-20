@@ -46,8 +46,8 @@ Stow folds a package dir into one symlink when target dir doesn't exist → tool
    - Shell tools shared with Linux/Windows (`fzf`, `starship`, `zoxide`). Shell init must `mise activate` (or have shims on `PATH`) before checking for them; `.bashrc`, `config.fish` activate mise first.
    - `yt-dlp` via `pypi:` backend (installs with uv); tracked, `mise upgrade` updates it.
 3. Python: uv-managed, not mise. `uv python install --default` → `python`/`python3` in `~/.local/bin`; other Python CLIs via `uv tool install` (untracked). Homebrew Python kept only as formula dependency; `paths.zsh` puts `~/.local/bin` ahead of Homebrew so uv's `python3` wins.
-   - Exception: `~/src` projects (e.g. `gen-yt-subtitles`, `discord-timestamp`) pin `python = "3.x"` in own `.mise.toml`; their `.venv`s link into `~/.local/share/mise/installs/python/`. Never `mise uninstall python` without `find ~/src -maxdepth 2 -name .mise.toml` first.
-   - mise upgrades `3.x` in place (same path, new patch) → virtualenv's interpreter cache goes stale; pre-commit hook env install fails `virtualenv python version did not match created version`. Fix: delete matching entry in `~/Library/Application Support/virtualenv/py_info/` (cache, rebuilt on demand).
+   - mise Python uninstalled 2026-12-20; no project uses it. Project `.mise.toml`s only set `uv` + `_.python.venv`/`python.uv_venv_auto`; `.venv`s built on uv Python (`mdguide2pdf`: Homebrew). Don't reintroduce `python` in mise.
+   - If mise Python comes back: mise upgrades `3.x` in place (same path, new patch) → virtualenv's interpreter cache goes stale; pre-commit hook env install fails `virtualenv python version did not match created version`. Fix: delete matching entry in `~/Library/Application Support/virtualenv/py_info/` (cache, rebuilt on demand).
    - `python3.14` shim warning from `uv python list`: harmless.
 
 ## Claude Code config (`misc/dot-claude/` → `~/.claude`)
