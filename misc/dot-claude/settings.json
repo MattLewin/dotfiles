@@ -196,6 +196,7 @@
     "enabled": true,
     "network": {
       "allowedDomains": [
+        "api.github.com",
         "docs.claude.com",
         "files.pythonhosted.org",
         "pypi.org"
