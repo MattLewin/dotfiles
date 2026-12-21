@@ -206,7 +206,8 @@
     "filesystem": {
       "allowWrite": [
         "~/.cache/uv",
-        "~/.local/share/uv"
+        "~/.local/share/uv",
+        "~/.nuget"
       ]
     },
     "excludedCommands": [
