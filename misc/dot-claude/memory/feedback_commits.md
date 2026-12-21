@@ -14,6 +14,8 @@ Asked for a message → give it + exact stage/commit command:
 
 One concern per commit. Unrelated changes in tree (e.g. user data like an interview vs. a status/docs update) → separate commits, each with own message + command, unasked. User 2026-12-01: "combining concerns".
 
+Follow-up tweak to same concern as an unpushed commit (refines what it added) → amend that commit (`git commit --amend --no-edit`; not HEAD → fixup), not a new one. Pushed → new commit. User 2026-12-20.
+
 ## Message content
 
 - Only what changed: no rationale, background, verification notes, files checked and left unmodified.
